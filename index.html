@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Reflexión</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background: linear-gradient(to bottom, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .background-path {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(129, 199, 132, 0.3), transparent);
+            z-index: 0;
+        }
+
+        .path-stones {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .stone {
+            position: absolute;
+            width: 40px;
+            height: 25px;
+            background: rgba(158, 158, 158, 0.3);
+            border-radius: 50%;
+            bottom: 0;
+        }
+
+        .leaves-floating {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 25px;
+            opacity: 0.6;
+            animation: leafFall linear infinite;
+        }
+
+        @keyframes leafFall {
+            0% {
+                transform: translateY(-50px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(30px);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) translateX(0);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            position: relative;
+            z-index: 3;
+            margin: auto;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 70px 60px;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+            border: 2px solid rgba(129, 199, 132, 0.3);
+            position: relative;
+            animation: cardEntry 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardEntry {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .flower-path {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            opacity: 0.4;
+        }
+
+        .flower-path-item {
+            font-size: 28px;
+            animation: bloom 2s ease-in-out infinite;
+        }
+
+        .flower-path-item:nth-child(1) { animation-delay: 0s; }
+        .flower-path-item:nth-child(2) { animation-delay: 0.5s; }
+        .flower-path-item:nth-child(3) { animation-delay: 1s; }
+        .flower-path-item:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes bloom {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        .header-decoration {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .main-flower {
+            font-size: 50px;
+            display: inline-block;
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(102, 187, 106, 0.3);
+        }
+
+        .content {
+            color: #2e7d32;
+            font-size: 20px;
+            line-height: 2.2;
+            text-align: justify;
+        }
+
+        .content p {
+            margin-bottom: 35px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .content p:nth-child(1) { animation-delay: 0.3s; }
+        .content p:nth-child(2) { animation-delay: 0.6s; }
+        .content p:nth-child(3) { animation-delay: 0.9s; }
+        .content p:nth-child(4) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(200, 230, 201, 0.5) 0%, rgba(165, 214, 167, 0.5) 100%);
+            border-left: 4px solid #66bb6a;
+            border-radius: 12px;
+            padding: 30px 35px;
+            margin: 40px 0;
+            font-style: italic;
+            box-shadow: 0 8px 25px rgba(102, 187, 106, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 80px;
+            color: rgba(102, 187, 106, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        .highlight-box p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .emphasis {
+            color: #1b5e20;
+            font-weight: 700;
+        }
+
+        .closing-line {
+            text-align: center;
+            font-size: 22px;
+            color: #388e3c;
+            font-style: italic;
+            margin-top: 50px;
+            padding-top: 35px;
+            border-top: 2px dotted rgba(102, 187, 106, 0.4);
+        }
+
+        .final-flower {
+            text-align: center;
+            font-size: 45px;
+            margin-top: 35px;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px;
+            color: #66bb6a;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s ease-in 1.8s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .heart-leaves {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.15);
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 20px;
+            }
+
+            .card {
+                padding: 45px 35px;
+            }
+
+            .content {
+                font-size: 18px;
+                line-height: 2;
+            }
+
+            .flower-path {
+                display: none;
+            }
+
+            .highlight-box {
+                padding: 25px 25px;
+            }
+
+            .main-flower {
+                font-size: 40px;
+            }
+
+            .closing-line {
+                font-size: 19px;
+            }
+        }
+
+        .gentle-wave {
+            animation: gentleMove 4s ease-in-out infinite;
+        }
+
+        @keyframes gentleMove {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-path"></div>
+    <div class="path-stones" id="pathStones"></div>
+    <div class="leaves-floating" id="leaves"></div>
+
+    <div class="container">
+        <div class="card gentle-wave">
+            <div class="flower-path">
+                <div class="flower-path-item">🌷</div>
+                <div class="flower-path-item">🌻</div>
+                <div class="flower-path-item">🌹</div>
+                <div class="flower-path-item">🌺</div>
+            </div>
+
+            <div class="heart-leaves">🍃</div>
+
+            <div class="header-decoration">
+                <div class="main-flower">🌸</div>
+                <div class="date-badge">HOY</div>
+            </div>
+
+            <div class="content">
+                <p>Hoy pasaron muchas cosas. El día estuvo lleno de pensamientos y el corazón se movió un poco más de lo normal.</p>
+
+                <p>Pero entre todo eso, me quedé con algo bonito.</p>
+
+                <div class="highlight-box">
+                    <p>Hay personas que no llegan para desordenar, sino para <span class="emphasis">acomodar</span>. Personas que se cuidan incluso en silencio, que se piensan con calma y se quieren sin prisa.</p>
+                </div>
+
+                <div class="closing-line">
+                    Hoy solo quería dejar esto aquí,<br>
+                    como quien deja una flor en el camino<br>
+                    sin esperar nada a cambio.
+                </div>
+
+                <div class="final-flower">🌼</div>
+            </div>
+
+            <div class="signature">
+                Con cariño sincero 💚
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear piedras del camino
+        const pathStones = document.getElementById('pathStones');
+        for (let i = 0; i < 8; i++) {
+            const stone = document.createElement('div');
+            stone.className = 'stone';
+            stone.style.bottom = (i * 80) + 'px';
+            stone.style.left = '50%';
+            stone.style.transform = `translateX(-50%) translateX(${(i % 2 === 0 ? 20 : -20)}px)`;
+            pathStones.appendChild(stone);
+        }
+
+        // Crear hojas flotantes
+        const leavesContainer = document.getElementById('leaves');
+        const leafEmojis = ['🍃', '🌿', '🍂'];
+
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+            leaf.style.left = Math.random() * 100 + '%';
+            leaf.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            leaf.style.animationDelay = Math.random() * 3 + 's';
+            leaf.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            leavesContainer.appendChild(leaf);
+
+            setTimeout(() => leaf.remove(), 16000);
+        }
+
+        // Crear hojas iniciales
+        for (let i = 0; i < 12; i++) {
+            setTimeout(createLeaf, i * 500);
+        }
+
+        // Crear hojas continuamente
+        setInterval(createLeaf, 2500);
+    </script>
+</body>
+</html>
